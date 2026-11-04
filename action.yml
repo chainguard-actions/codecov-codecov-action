@@ -1,3 +1,4 @@
+---
 # yamllint disable rule:line-length
 name: 'Codecov'
 description: 'GitHub Action that uploads coverage reports for your repository to codecov.io'
@@ -170,9 +171,11 @@ inputs:
   working-directory:
     description: 'Directory in which to execute codecov.sh'
     required: false
+
 branding:
   color: 'red'
   icon: 'umbrella'
+
 runs:
   using: "composite"
   steps:
@@ -225,7 +228,7 @@ runs:
     - name: Action version
       shell: bash
       run: |
-        CC_ACTION_VERSION=$(cat ${GITHUB_ACTION_PATH}/src/version)
+        CC_ACTION_VERSION=$(cat "${GITHUB_ACTION_PATH}/src/version")
         echo -e "\033[0;32m==>\033[0m Running Action version $CC_ACTION_VERSION"
     - name: Set safe directory
       if: ${{ inputs.disable_safe_directory != 'true' }}
@@ -235,6 +238,7 @@ runs:
       run: |
         git config --global --add safe.directory "$SAFE_DIRECTORY"
         git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
     - name: Set fork
       shell: bash
       run: |
@@ -249,6 +253,7 @@ runs:
         GITHUB_EVENT_PULL_REQUEST_HEAD_LABEL: ${{ github.event.pull_request.head.label }}
         GITHUB_EVENT_PULL_REQUEST_HEAD_REPO_FULL_NAME: ${{ github.event.pull_request.head.repo.full_name }}
         GITHUB_REPOSITORY: ${{ github.repository }}
+
     - name: Get OIDC token
       uses: chainguard-actions/actions-github-script@3b0d5713a5687799c90a099fd5b352d9c82d36fe # v8.0.0
       id: oidc
@@ -261,6 +266,7 @@ runs:
       env:
         CC_OIDC_AUDIENCE: ${{ inputs.url || 'https://codecov.io' }}
         CC_USE_OIDC: ${{ inputs.use_oidc }}
+
     - name: Get and set token
       shell: bash
       run: |
@@ -287,6 +293,7 @@ runs:
         INPUT_USE_OIDC: ${{ inputs.use_oidc }}
         INPUT_TOKEN: ${{ inputs.token }}
         INPUT_CODECOV_TOKEN: ${{ env.CODECOV_TOKEN }}
+
     - name: Override branch for forks
       shell: bash
       run: |
@@ -306,6 +313,7 @@ runs:
         GITHUB_EVENT_PULL_REQUEST_HEAD_LABEL: ${{ github.event.pull_request.head.label }}
         GITHUB_EVENT_PULL_REQUEST_HEAD_REPO_FULL_NAME: ${{ github.event.pull_request.head.repo.full_name }}
         GITHUB_REPOSITORY: ${{ github.repository }}
+
     - name: Override commits and pr for pull requests
       shell: bash
       run: |
@@ -328,8 +336,9 @@ runs:
         GITHUB_EVENT_NAME: ${{ github.event_name }}
         GITHUB_EVENT_NUMBER: ${{ github.event.number }}
         GITHUB_EVENT_PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
     - name: Upload coverage to Codecov
-      run: ${GITHUB_ACTION_PATH}/dist/codecov.sh
+      run: '"${GITHUB_ACTION_PATH}/dist/codecov.sh"'
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:

@@ -4,9 +4,13 @@
   "version": "v7.1.1",
   "commit_sha": "303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
   "url": "https://github.com/codecov/codecov-action",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
   "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:b8256da74def7477c35911aace83e769b6c878f98623deed77f373b89df52e18"
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/codecov/codecov-action/v7.1.1/sha256-0ea319228149962c78440f41cf3ff08764c4972c5290c124be09836c4e94ae9a.tar.gz",
+    "sha256": "0ea319228149962c78440f41cf3ff08764c4972c5290c124be09836c4e94ae9a",
+    "size_bytes": 3188
+  }
 }
