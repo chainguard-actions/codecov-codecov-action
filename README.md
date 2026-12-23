@@ -15,6 +15,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v7.0.0 | [`v7.0.0`](https://github.com/chainguard-actions/codecov-codecov-action/tree/v7.0.0) | [`fb8b358`](https://github.com/codecov/codecov-action/commit/fb8b3582c8e4def4969c97caa2f19720cb33a72f) | — |
 | v7.1.0 | [`v7.1.0`](https://github.com/chainguard-actions/codecov-codecov-action/tree/v7.1.0) | [`0b35c9e`](https://github.com/codecov/codecov-action/commit/0b35c9ecc4f0529d0eb674914510c22f85b196b4) | [`HARDENING.md`](https://github.com/chainguard-actions/codecov-codecov-action/blob/v7.1.0/HARDENING.md) |
 | v7.1.1 | [`v7.1.1`](https://github.com/chainguard-actions/codecov-codecov-action/tree/v7.1.1) | [`303a32d`](https://github.com/codecov/codecov-action/commit/303a32d7a59b442fa8d48b6a1cc6825c09c847a5) | [`HARDENING.md`](https://github.com/chainguard-actions/codecov-codecov-action/blob/v7.1.1/HARDENING.md) |
+| v7.2.0 | [`v7.2.0`](https://github.com/chainguard-actions/codecov-codecov-action/tree/v7.2.0) | [`84b9289`](https://github.com/codecov/codecov-action/commit/84b928902c8a96b3233d9019a0c1384c2a593d32) | [`HARDENING.md`](https://github.com/chainguard-actions/codecov-codecov-action/blob/v7.2.0/HARDENING.md) |
 
 ## Privacy
 
